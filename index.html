@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SalarySense · Payday planner</title>
+<link rel="stylesheet" href="style.css">
+<section id="welcome">
+<div class="card auth">
+<div class="brand"><i><b></b><b></b><b></b></i><span>Salary<em>Sense</em></span></div>
+<h1 id="greeting">Welcome back</h1>
+<p class="muted">See what you can spend today and when you can afford your next goal.</p>
+<form id="access">
+<label id="nameBox" hidden>Username<input id="username" autocomplete="nickname" maxlength="32" placeholder="Your display name"></label>
+<label>Email address<input id="email" type="email" autocomplete="username" required placeholder="you@example.com"></label>
+<label>Password<input id="password" type="password" autocomplete="current-password" required minlength="10" maxlength="256" placeholder="At least 10 characters"></label>
+<p role="alert" id="error"></p>
+<button class="primary" id="enter">Log in</button>
+</form>
+<button id="toggle">Create a profile</button>
+<button id="demo">Try demo</button>
+<small>Profiles stay encrypted in this browser. Email is a local identifier. No email verification, password recovery or cloud backup.</small>
+</div></section>
+<div id="app" hidden>
+<header>
+<nav>
+<div class="brand">
+<i>
+<b>
+</b>
+<b>
+</b>
+<b>
+</b>
+</i><span>Salary<em>Sense</em></span></div>
+<small id="network" role="status"></small><span id="who"></span>
+<button id="exit">Log out</button>
+<button onclick="settings()">Set up plan</button>
+</nav>
+</header>
+<main>
+<div id="notice">
+</div>
+<div id="demoBar" hidden><small>Editable demo · Changes stay separate from your profile.</small> <button onclick="resetDemo()">Reset demo</button></div>
+<div class="row intro">
+<div>
+<h1>Overview</h1>
+<p class="muted" id="cycle">
+</p>
+</div>
+<div class="line">
+<button onclick="trial()">Try a purchase</button>
+<button class="primary" onclick="edit()">＋ Add transaction</button>
+</div>
+</div>
+<div id="metrics" class="grid">
+</div>
+<div class="row shortcuts"><a href="#reports">Monthly analysis</a><a href="#plan">Bills</a><a href="#goals">My goals</a><a href="#loans">Borrow &amp; lend</a><a href="#history">Transactions</a></div>
+<section id="plan" class="card"></section>
+<div class="panels">
+<section class="card forecast" id="forecast">
+</section>
+<section class="card">
+<h2>Spending breakdown</h2>
+<div id="breakdown">
+</div>
+</section>
+</div>
+
+<section class="card block" id="reports">
+<div class="row actions"><h2>Monthly analysis</h2><select id="periodSelect" aria-label="Report month"></select><button id="csv">Download report</button></div>
+
+<div id="analysis" aria-live="polite"></div>
+</section>
+<section class="card block" id="goals"></section>
+<section id="loans" class="card block"></section><section class="card" id="history">
+<div class="row tools">
+<h2>Transactions</h2>
+<select id="scope" aria-label="Transaction history" onchange="render()"><option>Current cycle</option><option>All dates</option></select>
+<select id="filter" aria-label="Filter transactions">
+<option>All types</option>
+<option>Income</option>
+<option>Expense</option>
+<option>Investment</option>
+</select>
+</div>
+<div id="entries">
+</div>
+</section>
+<footer>Stored in this browser only · Investments show contributions, without gains or losses.</footer>
+</main>
+<dialog id="modal">
+<form id="form">
+</form>
+</dialog>
+</div>
+<script src="script.js"></script>
+</html>
